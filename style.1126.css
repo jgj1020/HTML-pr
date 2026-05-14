@@ -1,0 +1,63 @@
+body {
+    margin: 0px;
+    background: linear-gradient(to right, #00ffd0, #cffd8b);
+}
+
+main {
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+h2 {
+    background: linear-gradient(to right, #00ffd0, #cffd8b);
+    margin: 0px;
+    height: 100%;
+    color: hsl(0, 0%, 0%);
+    text-align: center;
+    padding: 35px;
+}
+
+.navbar ul {
+    background-color: hsl(180, 100%, 50%);
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+    gap: 100px;
+}
+
+.navbar a {
+    color: rgb(0, 0, 0);
+    padding: 20px;
+    display: flex;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    background-color: hsla(54, 100%, 50%, 0.851);
+}
+
+.navbar li {
+    float: left;
+}
+
+nav ul li a {
+    color: #fb0000;
+    text-decoration: none;
+}
+img{
+    margin: 0;
+    height: 400px;
+    font-size: 40px;
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 55vh; /* 화면 전체 높이 */
+    border-radius: 80px;
+}

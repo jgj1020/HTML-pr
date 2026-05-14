@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학교 소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body { font-family: 'Noto Sans KR', sans-serif; background: #f5f0ea; min-height: 100vh; }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e2d9;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+
+    .nav {
+      background: #f5f0ea;
+      border-bottom: 1px solid #e2dbd1;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-size: 13px; font-weight: 700; color: #2b2520; letter-spacing: .05em; padding: 16px 0; }
+    .nav-links { display: flex; }
+    .nav-links a {
+      font-size: 13px;
+      color: #7a6f65;
+      text-decoration: none;
+      padding: 16px 18px;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-links a:hover { color: #2b2520; border-bottom-color: #2b2520; }
+    .nav-links a.active { color: #2b2520; border-bottom-color: #2b2520; font-weight: 700; }
+
+    .body {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+      animation: fadein .5s ease both;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9c8c7a;
+      background: #ede7de;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 32px; font-weight: 900; color: #2b2520; line-height: 1.2; margin-bottom: 32px; }
+    h1 em {
+      font-style: normal;
+      color: #000000;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    /* 학교 미리보기 카드 */
+    .school-card {
+      background: #fff;
+      border: 1px solid #e8e2d9;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      transition: border-color .2s;
+    }
+    .school-card:hover { border-color: #b0a498; }
+
+    .school-thumb {
+      width: 100%;
+      height: 200px;
+      background: #e9e3da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .school-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .school-thumb-placeholder { font-size: 13px; color: #a89e93; }
+
+    /* 학교 이름 배지 */
+    .school-thumb-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2b2520;
+    }
+
+    .school-info { padding: 20px 22px 22px; }
+    .school-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #2b2520;
+      margin-bottom: 6px;
+      text-decoration: none;
+      display: block;
+    }
+    .school-name:hover { text-decoration: underline; }
+    .school-desc { font-size: 14px; color: #7a6f65; line-height: 1.7; margin-bottom: 18px; }
+
+    .school-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      background: #2b2520;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 99px;
+      transition: opacity .2s;
+    }
+    .school-link:hover { opacity: .75; }
+    .school-link svg {
+      width: 13px; height: 13px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .hint { font-size: 12px; color: #b0a498; margin-top: 8px; }
+
+    .divider { height: 1px; background: #ddd7ce; margin: 32px 0; }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #2b2520;
+      text-decoration: none;
+      border-bottom: 1.5px solid #2b2520;
+      padding-bottom: 1px;
+      transition: opacity .2s;
+    }
+    .nav-btn:hover { opacity: .5; }
+    .nav-btn svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="dot" style="background:#f08080"></div>
+    <div class="dot" style="background:#f5c26b"></div>
+    <div class="dot" style="background:#6fbf73"></div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-title">자기소개</div>
+    <div class="nav-links">
+      <a href="기술.html">사용한 기술</a>
+      <a href="학교.html" class="active">학교 소개</a>
+      <a href="잘하는것.html">잘하는것</a>
+      <a href="mamuri.html">마무리</a>
+    </div>
+  </nav>
+
+  <div class="body">
+    <div class="label">school</div>
+    <h1>내가 다니는<br><em>학교</em>소개</h1>
+
+    <div class="school-card">
+      <div class="school-thumb">
+        <!-- 학교 스크린샷 이미지를 넣으려면 아래 주석을 풀고 src 경로를 바꿔주세요 -->
+        <img src="학교.png" alt="미림마이스터고등학교" />
+        <!-- <span class="school-thumb-placeholder">학교 이미지</span> -->
+        <div class="school-thumb-badge">미림마이스터고등학교</div>
+      </div>
+      <div class="school-info">
+        <a href="https://www.e-mirim.hs.kr/main.do" target="_blank" class="school-name">
+          미림마이스터고등학교
+        </a>
+        <p class="school-desc">
+          IT시대의 꿈과 희망이 있는 곳.<br>
+          뉴미디어 콘텐츠와 소프트웨어를 배우는 마이스터 고등학교입니다.
+        </p>
+        <a href="https://www.e-mirim.hs.kr/main.do" target="_blank" class="school-link">
+          홈페이지 방문하기
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <p class="hint">링크를 클릭하면 홈페이지가 열립니다.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-row">
+      <a href="index.html" class="nav-btn">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        이전으로
+      </a>
+      <a href="잘하는것.html" class="nav-btn">
+        다음으로
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

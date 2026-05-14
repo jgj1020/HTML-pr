@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사용한 기술</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f5f0ea;
+      min-height: 100vh;
+    }
+
+    @keyframes fadein {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e2d9;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .nav {
+      background: #f5f0ea;
+      border-bottom: 1px solid #e2dbd1;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2b2520;
+      letter-spacing: .05em;
+      padding: 16px 0;
+    }
+
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #7a6f65;
+      text-decoration: none;
+      padding: 16px 18px;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+
+    .nav-links a:hover {
+      color: #2b2520;
+      border-bottom-color: #2b2520;
+    }
+
+    .nav-links a.active {
+      color: #2b2520;
+      border-bottom-color: #2b2520;
+      font-weight: 700;
+    }
+
+    .body {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+      animation: fadein .5s ease both;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9c8c7a;
+      background: #ede7de;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 900;
+      color: #2b2520;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: #000000;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    .intro-desc {
+      font-size: 14px;
+      color: #9c8c7a;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    /* 기술 카드 */
+    .tech-card {
+      background: #fff;
+      border: 1px solid #e8e2d9;
+      border-radius: 14px;
+      padding: 24px 24px 22px;
+      margin-bottom: 16px;
+      transition: border-color .2s, transform .15s;
+    }
+
+    .tech-card:hover {
+      border-color: #b0a498;
+      transform: translateY(-2px);
+    }
+
+    .tech-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tech-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .tech-icon.html {
+      background: #fef0e7;
+    }
+
+    .tech-icon.css {
+      background: #e8f0fe;
+    }
+
+    .tech-header-text {}
+
+    .tech-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: #2b2520;
+      margin-bottom: 2px;
+    }
+
+    .tech-subtitle {
+      font-size: 12px;
+      color: #9c8c7a;
+    }
+
+    .tech-desc {
+      font-size: 14px;
+      color: #7a6f65;
+      line-height: 1.75;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0ebe4;
+    }
+
+    .role-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #b0a498;
+      margin-bottom: 10px;
+    }
+
+    .role-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: #5a4f47;
+      background: #f0ebe4;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #ddd7ce;
+      margin: 32px 0;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #2b2520;
+      text-decoration: none;
+      border-bottom: 1.5px solid #2b2520;
+      padding-bottom: 1px;
+      transition: opacity .2s;
+    }
+
+    .nav-btn:hover {
+      opacity: .5;
+    }
+
+    .nav-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="dot" style="background:#f08080"></div>
+    <div class="dot" style="background:#f5c26b"></div>
+    <div class="dot" style="background:#6fbf73"></div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-title">자기소개</div>
+    <div class="nav-links">
+      <a href="기술.html" class="active">사용한 기술</a>
+      <a href="학교.html">학교 소개</a>
+      <a href="잘하는것.html">잘하는것</a>
+      <a href="mamuri.html">마무리</a>
+    </div>
+  </nav>
+
+  <div class="body">
+    <div class="label">skills</div>
+    <h1>이 페이지에 쓰인<br>기술들입니다.</h1>
+    <p class="intro-desc">이 자기소개 사이트를 만들 때 사용한 언어들을 소개합니다.</p>
+
+    <!-- HTML 카드 -->
+    <div class="tech-card">
+      <div class="tech-header">
+        <div class="tech-icon html">
+          <img src="html-logo.png" alt="HTML" style="width:32px; height:32px; object-fit:contain;" />
+        </div>
+        <div class="tech-header-text">
+          <div class="tech-name">HTML</div>
+          <div class="tech-subtitle">HyperText Markup Language</div>
+        </div>
+      </div>
+      <p class="tech-desc">
+        웹 페이지의 뼈대를 만드는 언어입니다. 제목, 문단, 이미지, 링크 같은
+        요소들을 태그로 구조화해서 브라우저가 내용을 이해할 수 있게 해줍니다.
+      </p>
+      <div class="role-label">이 프로젝트에서 한 역할</div>
+      <div class="role-list">
+        <span class="role-tag">페이지 구조 설계</span>
+        <span class="role-tag">네비게이션 메뉴</span>
+        <span class="role-tag">텍스트 · 이미지 배치</span>
+        <span class="role-tag">페이지 간 링크 연결</span>
+      </div>
+    </div>
+
+    <!-- CSS 카드 -->
+    <div class="tech-card">
+      <div class="tech-header">
+        <div class="tech-icon css">
+          <img src="css-logo.png" alt="CSS" style="width:32px; height:32px; object-fit:contain;" />
+        </div>
+        <div class="tech-header-text">
+          <div class="tech-name">CSS</div>
+          <div class="tech-subtitle">Cascading Style Sheets</div>
+        </div>
+      </div>
+      <p class="tech-desc">
+        HTML로 만든 구조에 색상, 폰트, 간격, 레이아웃 등 시각적인 스타일을
+        입히는 언어입니다. 페이지를 예쁘고 읽기 좋게 꾸미는 역할을 합니다.
+      </p>
+      <div class="role-label">이 프로젝트에서 한 역할</div>
+      <div class="role-list">
+        <span class="role-tag">배경색 · 폰트 설정</span>
+        <span class="role-tag">버튼 · 카드 디자인</span>
+        <span class="role-tag">페이지 레이아웃</span>
+        <span class="role-tag">애니메이션 효과</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-row">
+      <a href="index.html" class="nav-btn">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        이전으로
+      </a>
+      <a href="학교.html" class="nav-btn">
+        다음으로
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+</body>
+
+</html>

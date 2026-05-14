@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자기소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body { font-family: 'Noto Sans KR', sans-serif; background: #f5f0ea; min-height: 100vh; }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 상단 mac 바 */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e2d9;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+
+    /* 네비게이션 */
+    .nav {
+      background: #f5f0ea;
+      border-bottom: 1px solid #e2dbd1;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-size: 13px; font-weight: 700; color: #2b2520; letter-spacing: .05em; padding: 16px 0; }
+    .nav-links { display: flex; }
+    .nav-links a {
+      font-size: 13px;
+      color: #7a6f65;
+      text-decoration: none;
+      padding: 16px 18px;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-links a:hover { color: #2b2520; border-bottom-color: #2b2520; }
+    .nav-links a.active { color: #2b2520; border-bottom-color: #2b2520; font-weight: 700; }
+
+    /* 히어로 */
+    .hero {
+      padding: 52px 40px 48px;
+      display: flex;
+      align-items: flex-end;
+      gap: 40px;
+      animation: fadein .5s ease both;
+    }
+    .hero-text { flex: 1; }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9c8c7a;
+      background: #ede7de;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 42px; font-weight: 900; color: #2b2520; line-height: 1.15; margin-bottom: 16px; }
+    h1 em {
+      font-style: normal;
+      color: #000000;
+      padding: 0 6px;
+    }
+    .hero-text p { font-size: 15px; color: #7a6f65; line-height: 1.8; max-width: 380px; }
+
+    /* 이미지 */
+    .img-frame {
+      background: #e9e3da;
+      border-radius: 20px;
+      width: 180px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .img-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+
+    /* 카드 그리드 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 0 40px 60px;
+      animation: fadein .5s .1s ease both;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e8e2d9;
+      border-radius: 10px;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: border-color .2s, transform .15s;
+      text-decoration: none;
+      display: block;
+    }
+    .card:hover { border-color: #2b2520; transform: translateY(-2px); }
+    .card-num { font-size: 11px; font-weight: 700; color: #c8bfb3; letter-spacing: .08em; margin-bottom: 10px; }
+    .card-title { font-size: 14px; font-weight: 700; color: #2b2520; margin-bottom: 4px; }
+    .card-desc { font-size: 12px; color: #a89e93; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="dot" style="background:#f08080"></div>
+    <div class="dot" style="background:#f5c26b"></div>
+    <div class="dot" style="background:#6fbf73"></div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-title">자기소개</div>
+    <div class="nav-links">
+      <a href="기술.html">사용한 기술</a>
+      <a href="학교.html">학교 소개</a>
+      <a href="잘하는것.html">잘하는것</a>
+      <a href="mamuri.html">마무리</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <div class="label">intro</div>
+      <h1>안녕하세요<br><em>저는 JKJ</em>입니다.</h1>
+      <!-- 자기소개 문구를 아래에 적어주세요 -->
+      <p>자기소개<br>홈페이지 입니다.</p>
+    </div>
+    <div class="img-frame">
+      <!-- 이미지 경로를 바꿔주세요 -->
+      <img src="핑구.png" alt="캐릭터" />
+    </div>
+  </div>
+
+  <div class="cards">
+    <a href="기술.html" class="card">
+      <div class="card-num">01</div>
+      <div class="card-title">사용한 기술</div>
+      <div class="card-desc">HTML, CSS 등 배운 것들</div>
+    </a>
+    <a href="학교.html" class="card">
+      <div class="card-num">02</div>
+      <div class="card-title">학교 소개</div>
+      <div class="card-desc">내가 다니는 학교 이야기</div>
+    </a>
+    <a href="잘하는것.html" class="card">
+      <div class="card-num">03</div>
+      <div class="card-title">잘하는것</div>
+      <div class="card-desc">나의 강점과 특기</div>
+    </a>
+    <a href="mamuri.html" class="card">
+      <div class="card-num">04</div>
+      <div class="card-title">마무리</div>
+      <div class="card-desc">감사 인사와 마무리</div>
+    </a>
+  </div>
+
+</body>
+</html>
